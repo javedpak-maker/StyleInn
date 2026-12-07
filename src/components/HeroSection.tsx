@@ -2,11 +2,7 @@ import { useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
-  BarChart3,
-  Globe,
-  Layers,
   MessageCircle,
-  Palette,
 } from 'lucide-react';
 import { CONTACT_INFO, MARQUEE_CAPABILITIES } from '../data/agencyData';
 
@@ -82,37 +78,6 @@ const STUDIO_TRACKS: StudioTrack[] = [
       { label: 'Tracking Stack', value: 'Meta CAPI · Pixel · GTM · SEO' },
       { label: 'Languages', value: 'English · Urdu · Multilingual' },
     ],
-  },
-];
-
-const HERO_PILLARS = [
-  {
-    title: 'Web & E-Commerce',
-    subtitle: 'WordPress, Shopify, WooCommerce & Cloudflare maintenance',
-    icon: Globe,
-    iconBg: 'bg-blue-100 text-blue-700',
-    borderAccent: 'border-t-blue-600',
-  },
-  {
-    title: 'Custom ERP & CRM',
-    subtitle: 'Tailored React apps, accounts, billing & OCR automation',
-    icon: Layers,
-    iconBg: 'bg-teal-100 text-teal-700',
-    borderAccent: 'border-t-teal-600',
-  },
-  {
-    title: 'Creative & Media',
-    subtitle: 'Corporate profiles, UI/UX, product visuals & commercial video',
-    icon: Palette,
-    iconBg: 'bg-amber-100 text-amber-700',
-    borderAccent: 'border-t-amber-500',
-  },
-  {
-    title: 'Growth & Language',
-    subtitle: 'Technical SEO, Meta CAPI / GTM & English-Urdu translation',
-    icon: BarChart3,
-    iconBg: 'bg-indigo-100 text-indigo-700',
-    borderAccent: 'border-t-indigo-600',
   },
 ];
 
@@ -299,31 +264,6 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Full-Width 4-Column Colored Department Cards Below Hero Split */}
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {HERO_PILLARS.map((pillar) => {
-            const Icon = pillar.icon;
-            return (
-              <div
-                key={pillar.title}
-                className={`rounded-xl border border-slate-200 border-t-2 ${pillar.borderAccent} bg-white p-5 shadow-2xs`}
-              >
-                <span
-                  className={`inline-flex h-10 w-10 items-center justify-center rounded-lg ${pillar.iconBg}`}
-                >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <p className="mt-3.5 font-display text-lg font-bold text-slate-950">
-                  {pillar.title}
-                </p>
-                <p className="mt-1.5 text-base leading-relaxed text-slate-600">
-                  {pillar.subtitle}
-                </p>
-              </div>
-            );
-          })}
         </div>
       </div>
 

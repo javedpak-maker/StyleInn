@@ -1,20 +1,49 @@
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { Menu, X } from 'lucide-react';
+import type { AppPage } from '../utils/navigation';
+import { buildHomeHash, buildServicesHash } from '../utils/navigation';
 
 interface NavbarProps {
+  currentPage: AppPage;
+  onNavigateHome: (sectionId?: string) => void;
+  onNavigateServices: () => void;
   onOpenQuote: (services?: string[]) => void;
 }
 
 const NAV_LINKS = [
-  { label: 'Services', href: '#services' },
-  { label: 'Solutions', href: '#solutions' },
-  { label: 'Portfolio', href: '#portfolio' },
-  { label: 'Process', href: '#process' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Services', type: 'services' as const, sectionId: undefined },
+  { label: 'Solutions', type: 'home' as const, sectionId: 'solutions' },
+  { label: 'Portfolio', type: 'home' as const, sectionId: 'portfolio' },
+  { label: 'Process', type: 'home' as const, sectionId: 'process' },
+  { label: 'Contact', type: 'home' as const, sectionId: 'contact' },
 ];
 
-export function Navbar({ onOpenQuote }: NavbarProps) {
+export function Navbar({
+  currentPage,
+  onNavigateHome,
+  onNavigateServices,
+  onOpenQuote,
+}: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const handleLinkClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    link: (typeof NAV_LINKS)[number]
+  ) => {
+    event.preventDefault();
+    setMobileMenuOpen(false);
+    if (link.type === 'services') {
+      onNavigateServices();
+    } else {
+      onNavigateHome(link.sectionId);
+    }
+  };
+
+  const handleBrandClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    setMobileMenuOpen(false);
+    onNavigateHome('top');
+  };
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
@@ -22,6 +51,7 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
         {/* Zone 1: Corporate Brand Wordmark with Royal Blue + Amber Geometric Mark */}
         <a
           href="#top"
+          onClick={handleBrandClick}
           className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap font-display text-xl font-extrabold tracking-tight text-slate-900 transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
         >
           <span
@@ -36,15 +66,28 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
 
         {/* Zone 2: 5 Clean Single-Line Navigation Links */}
         <nav aria-label="Primary navigation" className="hidden items-center gap-7 md:flex">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="relative shrink-0 whitespace-nowrap py-1 text-[15px] font-medium text-slate-700 transition-colors duration-150 hover:text-blue-700 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-blue-700 after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActiveServices = link.type === 'services' && currentPage === 'services';
+            const href =
+              link.type === 'services'
+                ? buildServicesHash('All')
+                : buildHomeHash(link.sectionId);
+            return (
+              <a
+                key={link.label}
+                href={href}
+                aria-current={isActiveServices ? 'page' : undefined}
+                onClick={(event) => handleLinkClick(event, link)}
+                className={`relative shrink-0 whitespace-nowrap py-1 text-[15px] font-medium transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:bg-blue-700 after:transition-transform after:duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 ${
+                  isActiveServices
+                    ? 'font-semibold text-blue-700 after:scale-x-100'
+                    : 'text-slate-700 after:scale-x-0 hover:text-blue-700 hover:after:scale-x-100'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Zone 3: Single Primary Corporate Action + Mobile Menu Trigger */}
@@ -77,16 +120,28 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
           className="border-t border-slate-200 bg-white px-4 py-4 shadow-lg md:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 transition-colors hover:bg-blue-50 hover:text-blue-800"
-              >
-                {link.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActiveServices = link.type === 'services' && currentPage === 'services';
+              const href =
+                link.type === 'services'
+                  ? buildServicesHash('All')
+                  : buildHomeHash(link.sectionId);
+              return (
+                <a
+                  key={link.label}
+                  href={href}
+                  aria-current={isActiveServices ? 'page' : undefined}
+                  onClick={(event) => handleLinkClick(event, link)}
+                  className={`rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
+                    isActiveServices
+                      ? 'bg-blue-50 font-semibold text-blue-800'
+                      : 'text-slate-700 hover:bg-blue-50 hover:text-blue-800'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
             <button
               type="button"
               onClick={() => {
