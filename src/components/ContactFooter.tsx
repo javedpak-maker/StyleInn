@@ -16,51 +16,51 @@ const FOOTER_LINKS = [
 export function ContactFooter({ onOpenQuote }: ContactFooterProps) {
   return (
     <>
-      <section id="contact" className="border-b border-white/[0.08] bg-[#0D1322]/55 py-20 lg:py-24">
+      <section id="contact" className="bg-white py-20 text-slate-900 lg:py-24">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <p className="text-xs font-medium text-[#818CF8]">Direct Contact</p>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Speak directly with Style Inn.
+              <p className="text-sm font-semibold text-blue-700">Direct Contact</p>
+              <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+                Talk to our team directly.
               </h2>
-              <p className="mt-3 text-base text-slate-300">
-                Reach us by phone, WhatsApp, or email with your brief and references—we respond
-                promptly with clear next steps.
+              <p className="mt-3 text-[17px] leading-relaxed text-slate-600">
+                Call, message us on WhatsApp, or email your project brief and references. We reply
+                promptly with clear recommendations and pricing.
               </p>
             </div>
 
             <button
               type="button"
               onClick={onOpenQuote}
-              className="inline-flex shrink-0 items-center gap-2 self-start whitespace-nowrap rounded-lg bg-[#6366F1] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#5558E6] lg:self-auto"
+              className="inline-flex shrink-0 items-center gap-2 self-start whitespace-nowrap rounded-lg bg-blue-700 px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-blue-800 lg:self-auto"
             >
               <span>Open Quote Builder</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
-          {/* 3 Direct Contact Cards */}
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {/* 3 Color-Coded Corporate Contact Cards */}
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
             <a
               href={CONTACT_INFO.phoneHref}
-              className="group flex flex-col justify-between rounded-2xl border border-white/[0.09] bg-[#111827]/75 p-6 transition-colors duration-150 hover:border-[#6366F1]/60 hover:bg-[#131C30]"
+              className="group flex flex-col justify-between rounded-xl border border-blue-200/80 bg-blue-50/40 p-6 transition-all duration-150 hover:border-blue-500 hover:bg-white hover:shadow-sm"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#818CF8]">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-700 text-white">
                   <Phone className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <ArrowUpRight
-                  className="h-4 w-4 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+                  className="h-5 w-5 text-blue-500 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-800"
                   aria-hidden="true"
                 />
               </div>
               <div className="mt-6">
-                <p className="text-xs font-medium text-slate-400">Phone / Call</p>
-                <p className="mt-1 font-mono text-lg font-semibold text-white tabular-nums">
+                <p className="text-sm font-semibold text-blue-800">Phone / Call</p>
+                <p className="mt-1 font-mono text-xl font-semibold text-slate-950 tabular-nums">
                   {CONTACT_INFO.phoneDisplay}
                 </p>
-                <p className="mt-1 text-xs text-slate-400">Direct studio consultation line</p>
+                <p className="mt-1.5 text-base text-slate-600">Direct studio consultation line</p>
               </div>
             </a>
 
@@ -68,62 +68,62 @@ export function ContactFooter({ onOpenQuote }: ContactFooterProps) {
               href={CONTACT_INFO.whatsappBaseUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col justify-between rounded-2xl border border-white/[0.09] bg-[#111827]/75 p-6 transition-colors duration-150 hover:border-[#F59E0B]/60 hover:bg-[#131C30]"
+              className="group flex flex-col justify-between rounded-xl border border-emerald-200/80 bg-emerald-50/45 p-6 transition-all duration-150 hover:border-emerald-600 hover:bg-white hover:shadow-sm"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#F59E0B]">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-700 text-white">
                   <MessageCircle className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <ArrowUpRight
-                  className="h-4 w-4 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+                  className="h-5 w-5 text-emerald-600 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-emerald-800"
                   aria-hidden="true"
                 />
               </div>
               <div className="mt-6">
-                <p className="text-xs font-medium text-slate-400">WhatsApp</p>
-                <p className="mt-1 font-mono text-lg font-semibold text-white tabular-nums">
+                <p className="text-sm font-semibold text-emerald-800">WhatsApp</p>
+                <p className="mt-1 font-mono text-xl font-semibold text-slate-950 tabular-nums">
                   {CONTACT_INFO.phoneDisplay}
                 </p>
-                <p className="mt-1 text-xs text-slate-400">Share project briefs &amp; references</p>
+                <p className="mt-1.5 text-base text-slate-600">Share project briefs &amp; references</p>
               </div>
             </a>
 
             <a
               href={CONTACT_INFO.emailHref}
-              className="group flex flex-col justify-between rounded-2xl border border-white/[0.09] bg-[#111827]/75 p-6 transition-colors duration-150 hover:border-[#6366F1]/60 hover:bg-[#131C30]"
+              className="group flex flex-col justify-between rounded-xl border border-amber-200/90 bg-amber-50/45 p-6 transition-all duration-150 hover:border-amber-500 hover:bg-white hover:shadow-sm"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#818CF8]">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-600 text-white">
                   <Mail className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <ArrowUpRight
-                  className="h-4 w-4 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+                  className="h-5 w-5 text-amber-600 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-amber-800"
                   aria-hidden="true"
                 />
               </div>
               <div className="mt-6">
-                <p className="text-xs font-medium text-slate-400">Email</p>
-                <p className="mt-1 font-mono text-base font-semibold text-white sm:text-lg">
+                <p className="text-sm font-semibold text-amber-800">Email</p>
+                <p className="mt-1 font-mono text-lg font-semibold text-slate-950 sm:text-xl">
                   {CONTACT_INFO.email}
                 </p>
-                <p className="mt-1 text-xs text-slate-400">RFPs, documentation &amp; partnerships</p>
+                <p className="mt-1.5 text-base text-slate-600">RFPs, documentation &amp; partnerships</p>
               </div>
             </a>
           </div>
         </div>
       </section>
 
-      {/* Quiet Editorial Footer */}
-      <footer className="bg-[#080B13] py-10">
+      {/* Grounded Corporate Navy Footer */}
+      <footer className="border-t border-slate-800 bg-[#0F172A] py-12 text-slate-300">
         <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
           <div>
             <a
               href="#top"
-              className="font-display text-base font-bold tracking-tight text-white hover:opacity-90"
+              className="font-display text-lg font-extrabold tracking-tight text-white hover:opacity-90"
             >
               Style Inn
             </a>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-sm text-slate-400">
               {CONTACT_INFO.domain} · Digital Craft, Creative Design &amp; Smart Business Software
             </p>
           </div>
@@ -133,14 +133,14 @@ export function ContactFooter({ onOpenQuote }: ContactFooterProps) {
               <a
                 key={link.href}
                 href={link.href}
-                className="text-xs font-medium text-slate-400 transition-colors hover:text-white"
+                className="text-sm font-medium text-slate-300 transition-colors hover:text-amber-400"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          <p className="text-xs text-slate-500">
+          <p className="text-sm text-slate-400">
             &copy; {new Date().getFullYear()} Style Inn. All rights reserved.
           </p>
         </div>

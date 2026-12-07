@@ -1,21 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-obsidian: #0B0F19;
-  --color-surface: #111827;
-  --color-indigo-electric: #6366F1;
-  --color-gold-warm: #F59E0B;
+  --font-display: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
-    background-color: #0B0F19;
-    color: #F1F5F9;
+    background-color: #FFFFFF;
+    color: #0F172A;
     font-family: var(--font-sans);
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
   }
 
   h1, h2, h3, h4 {
@@ -25,8 +21,8 @@
 
   body {
     overflow-x: hidden;
-    letter-spacing: 0;
-    word-spacing: 0.02em;
+    font-size: 16px;
+    line-height: 1.6;
   }
 }
 
@@ -42,7 +38,7 @@
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 34s linear infinite;
+  animation: marquee-scroll 38s linear infinite;
 }
 
 .animate-marquee:hover {

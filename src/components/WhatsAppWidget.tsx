@@ -41,13 +41,13 @@ export function WhatsAppWidget() {
         <div
           role="dialog"
           aria-label="Style Inn WhatsApp Assistant"
-          className="mb-3 w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-2xl border border-white/15 bg-[#111827] shadow-2xl"
+          className="mb-3 w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-2xl"
         >
           {/* Popup Header */}
-          <div className="flex items-center justify-between border-b border-white/10 bg-[#151E32] px-4 py-3.5">
+          <div className="flex items-center justify-between bg-gradient-to-r from-emerald-800 to-emerald-700 px-4 py-3.5 text-white">
             <div>
-              <p className="font-display text-sm font-semibold text-white">Style Inn WhatsApp</p>
-              <p className="font-mono text-[11px] text-slate-400 tabular-nums">
+              <p className="font-display text-base font-bold text-white">Style Inn WhatsApp</p>
+              <p className="font-mono text-xs text-emerald-100 tabular-nums">
                 {CONTACT_INFO.phoneDisplay} · {CONTACT_INFO.domain}
               </p>
             </div>
@@ -55,29 +55,29 @@ export function WhatsAppWidget() {
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label="Close WhatsApp assistant"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/25 text-white transition-colors hover:bg-white/15"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
           {/* Greeting + Conversation Area */}
-          <div className="space-y-3 bg-[#0B0F19]/90 p-4">
-            <div className="rounded-xl rounded-tl-sm border border-white/10 bg-[#151E32] p-3.5 text-xs leading-relaxed text-slate-200">
+          <div className="space-y-3 bg-[#F4F8F6] p-4">
+            <div className="rounded-xl rounded-tl-sm border border-emerald-100 bg-white p-3.5 text-sm leading-relaxed text-slate-700 shadow-2xs">
               {CONTACT_INFO.whatsappGreeting}
             </div>
 
             {lastSent && (
-              <div className="ml-6 rounded-xl rounded-tr-sm border border-[#6366F1]/40 bg-[#6366F1]/20 p-3 text-xs leading-relaxed text-white">
+              <div className="ml-6 rounded-xl rounded-tr-sm border border-emerald-200 bg-emerald-50 p-3 text-sm leading-relaxed text-emerald-950">
                 <p>{lastSent.text}</p>
                 <a
                   href={lastSent.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-1 font-semibold text-[#F59E0B] underline underline-offset-2 hover:text-amber-300"
+                  className="mt-2 inline-flex items-center gap-1 font-semibold text-emerald-800 underline underline-offset-2 hover:text-emerald-950"
                 >
                   <span>Continue on WhatsApp</span>
-                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
             )}
@@ -94,7 +94,7 @@ export function WhatsAppWidget() {
                     );
                     setError(null);
                   }}
-                  className="rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-slate-300 transition-colors hover:border-white/25 hover:text-white"
+                  className="rounded-lg border border-emerald-200 bg-white px-2.5 py-1.5 text-xs font-medium text-emerald-900 transition-colors hover:border-emerald-500 hover:bg-emerald-50"
                 >
                   + {prompt}
                 </button>
@@ -103,7 +103,7 @@ export function WhatsAppWidget() {
           </div>
 
           {/* Input Form */}
-          <form onSubmit={handleSend} noValidate className="border-t border-white/10 bg-[#111827] p-3.5">
+          <form onSubmit={handleSend} noValidate className="border-t border-slate-200 bg-white p-3.5">
             <label htmlFor="wa-widget-input" className="sr-only">
               Your project details and reference
             </label>
@@ -116,41 +116,43 @@ export function WhatsAppWidget() {
                 setError(null);
               }}
               placeholder="Share project details & reference URL..."
-              className="w-full resize-none rounded-lg border border-white/15 bg-[#0B0F19] px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-[#6366F1] focus:outline-none"
+              className="w-full resize-none rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-950 placeholder:text-slate-400 focus:border-emerald-700 focus:outline-none"
             />
 
             {error && (
-              <p role="alert" className="mt-1.5 flex items-center gap-1 text-[11px] text-amber-400">
-                <AlertCircle className="h-3 w-3 shrink-0" aria-hidden="true" />
+              <p role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-700">
+                <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{error}</span>
               </p>
             )}
 
             <button
               type="submit"
-              className="mt-2.5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#6366F1] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#5558E6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366F1]"
+              className="mt-2.5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
             >
-              <Send className="h-3.5 w-3.5" aria-hidden="true" />
+              <Send className="h-4 w-4" aria-hidden="true" />
               <span>Send on WhatsApp</span>
             </button>
           </form>
         </div>
       )}
 
-      {/* Compact Floating Toggle Button (respects mobile sticky budget) */}
+      {/* Clean Emerald WhatsApp Launcher */}
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
-        aria-label={isOpen ? 'Minimize Style Inn WhatsApp assistant' : 'Open Style Inn WhatsApp assistant'}
-        className="inline-flex h-12 items-center gap-2 rounded-full border border-[#6366F1]/50 bg-[#111827]/95 px-4 text-sm font-semibold text-white shadow-lg shadow-black/40 backdrop-blur-md transition-transform duration-150 hover:scale-[1.03] hover:border-[#F59E0B]/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366F1]"
+        aria-label={
+          isOpen ? 'Minimize Style Inn WhatsApp assistant' : 'Open Style Inn WhatsApp assistant'
+        }
+        className="inline-flex h-12 items-center gap-2 rounded-full bg-emerald-700 px-5 text-[15px] font-semibold text-white shadow-lg shadow-emerald-950/20 transition-transform duration-150 hover:scale-[1.03] hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
       >
         {isOpen ? (
-          <X className="h-5 w-5 text-slate-200" aria-hidden="true" />
+          <X className="h-5 w-5 text-white" aria-hidden="true" />
         ) : (
-          <MessageCircle className="h-5 w-5 text-[#F59E0B]" aria-hidden="true" />
+          <MessageCircle className="h-5 w-5 text-white" aria-hidden="true" />
         )}
-        <span className="hidden whitespace-nowrap sm:inline">WhatsApp Quote</span>
+        <span className="hidden whitespace-nowrap sm:inline">WhatsApp Us</span>
       </button>
     </div>
   );

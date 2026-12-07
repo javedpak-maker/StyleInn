@@ -29,7 +29,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0F19] text-slate-100">
+    <div className="min-h-screen bg-white text-slate-900">
       <Navbar onOpenQuote={handleOpenQuote} />
 
       <main>
